@@ -1,0 +1,19 @@
+<header class="tm-page-head">
+  <div>
+    <p class="tm-eyebrow">Toko</p>
+    <h1 class="tm-page-title">Pelanggan</h1>
+    <p class="tm-page-desc">Kenali pelanggan Anda. Pilih “Lihat profil” untuk melihat ringkasan dan pesanan terakhir.</p>
+  </div>
+  <div class="tm-page-actions">
+    <button type="button" class="btn tm-btn tm-btn--primary" data-tm-action="add-customer"><i class="bi bi-person-plus-fill" aria-hidden="true"></i>Tambah pelanggan</button>
+  </div>
+</header>
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <section class="tm-card tm-card--flush" aria-label="Tabel pelanggan"><div data-table="customers"></div></section>
+  </div>
+  <div class="col-xl-4">
+    <section class="tm-card" aria-label="Profil pelanggan terpilih" aria-live="polite" data-customer-profile></section>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<header class="tm-page-head">
+  <div>
+    <p class="tm-eyebrow">Toko</p>
+    <h1 class="tm-page-title">Pesanan</h1>
+    <p class="tm-page-desc">Kelola semua pesanan: cari, filter status &amp; tanggal, ubah status, atau batalkan.</p>
+  </div>
+  <div class="tm-page-actions">
+    <button type="button" class="btn tm-btn tm-btn--outline" data-tm-action="export-orders"><i class="bi bi-filetype-csv" aria-hidden="true"></i>Ekspor CSV</button>
+    <button type="button" class="btn tm-btn tm-btn--primary" data-tm-action="new-order"><i class="bi bi-plus-lg" aria-hidden="true"></i>Pesanan baru</button>
+  </div>
+</header>
+
+<ul class="nav tm-tabs" role="tablist" aria-label="Filter status pesanan" data-order-tabs></ul>
+
+<section class="tm-card tm-card--flush" aria-label="Tabel pesanan">
+  <div data-table="orders"></div>
+</section>

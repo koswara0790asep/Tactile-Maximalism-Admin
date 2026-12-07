@@ -1,0 +1,29 @@
+<header class="tm-page-head">
+  <div>
+    <p class="tm-eyebrow">Toko</p>
+    <h1 class="tm-page-title">Produk</h1>
+    <p class="tm-page-desc">Katalog produk kreatif Anda. Tambah, ubah, unggah foto, atau hapus produk.</p>
+  </div>
+  <div class="tm-page-actions">
+    <button type="button" class="btn tm-btn tm-btn--primary" data-tm-action="add-product"><i class="bi bi-plus-lg" aria-hidden="true"></i>Tambah produk</button>
+  </div>
+</header>
+
+<div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+  <div class="tm-input-icon flex-grow-1" style="max-width:420px">
+    <i class="bi bi-search tm-input-icon__lead" aria-hidden="true"></i>
+    <label class="visually-hidden" for="productSearch">Cari produk</label>
+    <input id="productSearch" class="form-control" type="search" placeholder="Cari nama produk…" data-product-search autocomplete="off">
+  </div>
+  <div>
+    <label class="visually-hidden" for="productSort">Urutkan produk</label>
+    <select id="productSort" class="form-select" data-product-sort>
+      <option value="popular">Terlaris</option><option value="price_asc">Harga terendah</option><option value="price_desc">Harga tertinggi</option><option value="name">Nama A–Z</option><option value="stock">Stok tersedikit</option>
+    </select>
+  </div>
+  <span class="tm-muted ms-auto" data-product-count aria-live="polite"></span>
+</div>
+
+<ul class="nav tm-tabs" role="tablist" aria-label="Kategori produk" data-cat-tabs></ul>
+
+<div class="row g-3" data-product-grid></div>

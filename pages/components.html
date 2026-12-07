@@ -1,0 +1,187 @@
+<header class="tm-page-head">
+  <div>
+    <p class="tm-eyebrow">Sistem Desain</p>
+    <h1 class="tm-page-title">Komponen UI</h1>
+    <p class="tm-page-desc">Pustaka komponen Tactile yang dapat dipakai ulang. Semua contoh interaktif dan memakai token dari <code>variables.css</code>.</p>
+  </div>
+</header>
+
+<ul class="nav tm-tabs" id="compTabs" role="tablist" aria-label="Kategori komponen">
+  <li class="nav-item" role="presentation"><button class="nav-link active" id="ct-btn" data-bs-toggle="tab" data-bs-target="#cp-btn" type="button" role="tab" aria-controls="cp-btn" aria-selected="true">Buttons</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" id="ct-card" data-bs-toggle="tab" data-bs-target="#cp-card" type="button" role="tab" aria-controls="cp-card" aria-selected="false">Cards</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" id="ct-form" data-bs-toggle="tab" data-bs-target="#cp-form" type="button" role="tab" aria-controls="cp-form" aria-selected="false">Forms</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" id="ct-nav" data-bs-toggle="tab" data-bs-target="#cp-nav" type="button" role="tab" aria-controls="cp-nav" aria-selected="false">Navigation</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" id="ct-fb" data-bs-toggle="tab" data-bs-target="#cp-fb" type="button" role="tab" aria-controls="cp-fb" aria-selected="false">Feedback</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" id="ct-ov" data-bs-toggle="tab" data-bs-target="#cp-ov" type="button" role="tab" aria-controls="cp-ov" aria-selected="false">Overlay</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" id="ct-data" data-bs-toggle="tab" data-bs-target="#cp-data" type="button" role="tab" aria-controls="cp-data" aria-selected="false">Data</button></li>
+  <li class="nav-item" role="presentation"><button class="nav-link" id="ct-deco" data-bs-toggle="tab" data-bs-target="#cp-deco" type="button" role="tab" aria-controls="cp-deco" aria-selected="false">Dekoratif</button></li>
+</ul>
+
+<div class="tab-content">
+
+<!-- ================= BUTTONS ================= -->
+<div class="tab-pane fade show active" id="cp-btn" role="tabpanel" aria-labelledby="ct-btn" tabindex="0">
+  <div class="row g-3">
+    <div class="col-lg-7"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Varian</h2>
+      <div class="d-flex flex-wrap gap-3">
+        <button class="btn tm-btn tm-btn--primary" type="button">Primary</button>
+        <button class="btn tm-btn tm-btn--secondary" type="button">Secondary</button>
+        <button class="btn tm-btn tm-btn--outline" type="button">Outline</button>
+        <button class="btn tm-btn tm-btn--ghost" type="button">Ghost</button>
+        <button class="btn tm-btn tm-btn--danger" type="button">Danger</button>
+        <button class="btn tm-btn tm-btn--success" type="button">Success</button>
+      </div></div></div>
+    <div class="col-lg-5"><div class="tm-showcase-block"><h2 class="tm-showcase-title">State</h2>
+      <div class="d-flex flex-wrap gap-3 align-items-center">
+        <button class="btn tm-btn tm-btn--primary" type="button" data-tm-action="demo-loading"><i class="bi bi-cloud-arrow-up-fill" aria-hidden="true"></i>Loading button</button>
+        <button class="btn tm-btn tm-btn--primary" type="button" disabled>Disabled</button>
+        <button class="btn tm-btn tm-btn--outline tm-btn--icon" type="button" aria-label="Favorit"><i class="bi bi-heart-fill" aria-hidden="true"></i></button>
+        <button class="btn tm-btn tm-btn--secondary tm-btn--icon" type="button" aria-label="Bagikan"><i class="bi bi-share-fill" aria-hidden="true"></i></button>
+      </div></div></div>
+    <div class="col-12"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Ukuran</h2>
+      <div class="d-flex flex-wrap gap-3 align-items-center">
+        <button class="btn tm-btn tm-btn--primary tm-btn--sm" type="button">Kecil</button>
+        <button class="btn tm-btn tm-btn--primary" type="button">Normal</button>
+        <button class="btn tm-btn tm-btn--primary tm-btn--lg" type="button">Besar</button>
+      </div></div></div>
+  </div>
+</div>
+
+<!-- ================= CARDS ================= -->
+<div class="tab-pane fade" id="cp-card" role="tabpanel" aria-labelledby="ct-card" tabindex="0">
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-3"><div class="tm-card"><h3 class="tm-card__title">Default Card</h3><p class="tm-muted mb-0">Permukaan kertas dengan border tegas dan bayangan berlapis.</p></div></div>
+    <div class="col-md-6 col-xl-3"><div class="tm-card tm-card--interactive" tabindex="0" role="button" data-tm-action="demo-toast" data-type="info"><h3 class="tm-card__title">Interactive Card</h3><p class="tm-muted mb-0">Hover untuk terangkat, klik untuk menekan. Coba juga dengan keyboard.</p></div></div>
+    <div class="col-md-6 col-xl-3"><div class="tm-card tm-card--mint"><h3 class="tm-card__title">Colored Card</h3><p class="mb-0">Warna blok pastel dengan teks gelap yang selalu terbaca.</p></div></div>
+    <div class="col-md-6 col-xl-3"><div class="tm-card tm-card--navy"><h3 class="tm-card__title">Information Card</h3><p class="mb-0">Navy untuk penekanan, bayangan koral sebagai aksen.</p></div></div>
+    <div class="col-md-6 col-xl-3">
+      <article class="tm-stat tm-stat--butter"><div class="tm-stat__top"><span class="tm-stat__icon"><i class="bi bi-cash-stack" aria-hidden="true"></i></span><span class="tm-stat__label">Statistic Card</span></div><p class="tm-stat__value">Rp 12,5 jt</p><div class="tm-stat__foot"><span class="tm-trend"><i class="bi bi-arrow-up-right" aria-hidden="true"></i>+8,4%</span><span class="tm-stat__vs">vs kemarin</span></div></article>
+    </div>
+    <div class="col-md-6 col-xl-3">
+      <article class="tm-card tm-card--hover tm-product"><div class="tm-product__media tm-bg-pink"><span class="tm-sticker">Baru</span><i class="bi bi-bag-heart-fill" aria-hidden="true"></i></div><div class="tm-product__body"><h3 class="tm-product__name">Product Card</h3><div class="d-flex justify-content-between align-items-center"><span class="tm-product__price">Rp 129.000</span><span class="tm-badge tm-badge--success"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Stok 36</span></div></div></article>
+    </div>
+    <div class="col-md-6 col-xl-3"><div class="tm-card tm-profile"><div class="tm-profile__cover" role="presentation"></div><span class="tm-avatar tm-avatar--xl tm-avatar--mint" aria-hidden="true">AR</span><h3 class="tm-h-sm mb-0">Profile Card</h3><p class="tm-muted tm-small mb-0">Aulia Rahman • VIP</p></div></div>
+    <div class="col-md-6 col-xl-3"><div class="tm-card"><div class="tm-card__head mb-2"><div><h3 class="tm-card__title">Chart Card</h3><p class="tm-card__sub">Judul + deskripsi singkat</p></div></div><div class="tm-stat__spark" style="height:90px;color:var(--color-primary)"><svg viewBox="0 0 120 38" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C15 28 20 12 35 14 S55 30 70 20 S95 4 120 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div></div></div>
+  </div>
+</div>
+
+<!-- ================= FORMS ================= -->
+<div class="tab-pane fade" id="cp-form" role="tabpanel" aria-labelledby="ct-form" tabindex="0">
+  <div class="tm-card">
+    <form id="demoForm" class="row g-3" novalidate>
+      <div class="col-md-4"><label class="form-label" for="dfText">Text input</label><input id="dfText" class="form-control" required minlength="3" placeholder="Nama lengkap"><div class="invalid-feedback">Minimal 3 karakter.</div></div>
+      <div class="col-md-4"><label class="form-label" for="dfEmail">Email</label><div class="tm-input-icon"><i class="bi bi-envelope tm-input-icon__lead" aria-hidden="true"></i><input id="dfEmail" type="email" class="form-control" required placeholder="nama@email.com"></div><div class="invalid-feedback">Email tidak valid.</div></div>
+      <div class="col-md-4"><label class="form-label" for="dfPass">Password</label><div class="tm-input-icon has-trail"><i class="bi bi-lock-fill tm-input-icon__lead" aria-hidden="true"></i><input id="dfPass" type="password" class="form-control" required minlength="8"><button type="button" class="btn-icon-ghost tm-input-icon__trail" data-toggle-password="#dfPass" aria-pressed="false" aria-label="Tampilkan kata sandi"><i class="bi bi-eye-fill" aria-hidden="true"></i></button></div><div class="invalid-feedback">Minimal 8 karakter.</div></div>
+      <div class="col-md-3"><label class="form-label" for="dfNum">Number</label><input id="dfNum" type="number" class="form-control" min="1" max="99" value="1"></div>
+      <div class="col-md-3"><label class="form-label" for="dfDate">Date</label><input id="dfDate" type="date" class="form-control"></div>
+      <div class="col-md-3"><label class="form-label" for="dfSearch">Search</label><div class="tm-input-icon"><i class="bi bi-search tm-input-icon__lead" aria-hidden="true"></i><input id="dfSearch" type="search" class="form-control" placeholder="Cari…"></div></div>
+      <div class="col-md-3"><label class="form-label" for="dfSel">Select</label><select id="dfSel" class="form-select"><option>Alat Tulis</option><option>Fashion</option><option>Dekorasi</option></select></div>
+      <div class="col-md-6"><label class="form-label" for="dfArea">Textarea</label><textarea id="dfArea" class="form-control" rows="3" placeholder="Tulis catatan…"></textarea></div>
+      <div class="col-md-6"><label class="form-label" for="dfFile">File upload (dengan pratinjau)</label><input id="dfFile" type="file" class="form-control" accept="image/*" data-preview="#dfPreview"><div id="dfPreview" class="tm-preview"><img src="" alt="Pratinjau berkas"><span data-file-name class="tm-small"></span></div></div>
+      <div class="col-md-4"><div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="dfChk" checked><label class="form-check-label" for="dfChk">Checkbox</label></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="dfSw" checked><label class="form-check-label" for="dfSw">Switch toggle</label></div></div>
+      <div class="col-md-4"><div class="form-check mb-2"><input class="form-check-input" type="radio" name="dfRadio" id="dfR1" checked><label class="form-check-label" for="dfR1">Radio A</label></div><div class="form-check"><input class="form-check-input" type="radio" name="dfRadio" id="dfR2"><label class="form-check-label" for="dfR2">Radio B</label></div></div>
+      <div class="col-md-4 d-flex align-items-end gap-2"><button class="btn tm-btn tm-btn--primary" type="submit"><i class="bi bi-send-fill" aria-hidden="true"></i>Uji validasi</button><button class="btn tm-btn tm-btn--outline" type="reset">Reset</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= NAVIGATION ================= -->
+<div class="tab-pane fade" id="cp-nav" role="tabpanel" aria-labelledby="ct-nav" tabindex="0">
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Breadcrumb</h2>
+      <nav class="tm-breadcrumb" aria-label="Contoh breadcrumb"><ol style="flex-wrap:wrap"><li><a href="#/dashboard">Beranda</a></li><li><a href="#/orders">Toko</a></li><li aria-current="page">Pesanan</li></ol></nav></div></div>
+    <div class="col-lg-6"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Pagination</h2>
+      <nav aria-label="Contoh pagination"><ul class="pagination"><li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-left" aria-hidden="true"></i></span></li><li class="page-item active"><a class="page-link" href="#/components" aria-current="page">1</a></li><li class="page-item"><a class="page-link" href="#/components">2</a></li><li class="page-item"><a class="page-link" href="#/components">3</a></li><li class="page-item"><a class="page-link" href="#/components" aria-label="Berikutnya"><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li></ul></nav></div></div>
+    <div class="col-lg-6"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Tabs</h2>
+      <ul class="nav tm-tabs mb-2" role="tablist" aria-label="Contoh tab"><li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#demoT1" type="button" role="tab" aria-controls="demoT1" aria-selected="true">Ringkasan</button></li><li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#demoT2" type="button" role="tab" aria-controls="demoT2" aria-selected="false">Detail <span class="tm-count">3</span></button></li></ul>
+      <div class="tab-content"><div class="tab-pane fade show active" id="demoT1" role="tabpanel" tabindex="0">Konten tab ringkasan.</div><div class="tab-pane fade" id="demoT2" role="tabpanel" tabindex="0">Konten tab detail dengan penghitung.</div></div></div></div>
+    <div class="col-lg-6"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Dropdown &amp; Context menu</h2>
+      <div class="d-flex flex-wrap gap-3 align-items-start">
+        <div class="dropdown"><button class="btn tm-btn tm-btn--outline dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Dropdown</button>
+          <ul class="dropdown-menu"><li><a class="dropdown-item" href="#/components"><i class="bi bi-pencil" aria-hidden="true"></i>Edit</a></li><li><a class="dropdown-item" href="#/components"><i class="bi bi-files" aria-hidden="true"></i>Duplikat</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" href="#/components"><i class="bi bi-trash3" aria-hidden="true"></i>Hapus</a></li></ul></div>
+        <div class="tm-context-zone flex-grow-1" data-context-zone tabindex="0" role="group" aria-label="Area uji menu konteks. Klik kanan atau tekan tombol menu."><span><i class="bi bi-mouse2-fill" aria-hidden="true"></i> Klik kanan di sini</span></div>
+      </div></div></div>
+    <div class="col-12"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Sidebar &amp; Navbar</h2><p class="mb-0">Sidebar (collapse/expand, offcanvas di mobile, tooltip saat ringkas) dan navbar (breadcrumb, pencarian global, aksi cepat, tema, notifikasi, menu pengguna) sudah aktif pada shell aplikasi ini — coba tombol <kbd>Alt</kbd>+<kbd>B</kbd> dan <kbd>/</kbd>.</p></div></div>
+  </div>
+</div>
+
+<!-- ================= FEEDBACK ================= -->
+<div class="tab-pane fade" id="cp-fb" role="tabpanel" aria-labelledby="ct-fb" tabindex="0">
+  <div class="row g-3">
+    <div class="col-lg-6"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Toast</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn tm-btn tm-btn--success tm-btn--sm" type="button" data-tm-action="demo-toast" data-type="success">Success</button>
+        <button class="btn tm-btn tm-btn--secondary tm-btn--sm" type="button" data-tm-action="demo-toast" data-type="info">Info</button>
+        <button class="btn tm-btn tm-btn--butter tm-btn--sm" type="button" data-tm-action="demo-toast" data-type="warning">Warning</button>
+        <button class="btn tm-btn tm-btn--danger tm-btn--sm" type="button" data-tm-action="demo-toast" data-type="danger">Error</button>
+      </div></div></div>
+    <div class="col-lg-6"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Spinner &amp; Skeleton</h2>
+      <div class="d-flex align-items-center gap-3 mb-3"><div class="spinner-border" role="status"><span class="visually-hidden">Memuat…</span></div><div class="spinner-grow" style="color:var(--tm-butter)" role="status"><span class="visually-hidden">Memuat…</span></div>
+        <div class="form-check form-switch ms-auto"><input class="form-check-input" type="checkbox" role="switch" id="skToggle" data-skeleton-toggle><label class="form-check-label" for="skToggle">Tampilkan skeleton</label></div></div>
+      <div data-skeleton-box class="d-flex gap-3 align-items-center"><span class="tm-avatar tm-avatar--lg tm-avatar--pink" aria-hidden="true">TM</span><div><strong>Konten asli</strong><p class="mb-0 tm-muted">Aktifkan saklar untuk melihat skeleton loading.</p></div></div></div></div>
+    <div class="col-12"><div class="d-grid gap-3">
+      <div class="tm-alert alert tm-alert--success" role="status"><i class="bi bi-check-circle-fill tm-alert__icon" aria-hidden="true"></i><div><strong>Berhasil.</strong> Pesanan TM-10540 telah disimpan.</div></div>
+      <div class="tm-alert alert tm-alert--danger" role="alert"><i class="bi bi-x-octagon-fill tm-alert__icon" aria-hidden="true"></i><div><strong>Gagal.</strong> Pembayaran ditolak oleh bank penerbit.</div></div>
+      <div class="tm-alert alert tm-alert--warning" role="alert"><i class="bi bi-exclamation-triangle-fill tm-alert__icon" aria-hidden="true"></i><div><strong>Perhatian.</strong> Stok Mug Keramik tersisa 7 pcs.</div></div>
+      <div class="tm-alert alert tm-alert--info" role="status"><i class="bi bi-info-circle-fill tm-alert__icon" aria-hidden="true"></i><div><strong>Info.</strong> Laporan mingguan akan dikirim Senin pagi.</div></div>
+    </div></div>
+    <div class="col-12"><div class="tm-card" data-empty-demo></div></div>
+  </div>
+</div>
+
+<!-- ================= OVERLAY ================= -->
+<div class="tab-pane fade" id="cp-ov" role="tabpanel" aria-labelledby="ct-ov" tabindex="0">
+  <div class="row g-3">
+    <div class="col-lg-7"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Modal</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn tm-btn tm-btn--outline tm-btn--sm" type="button" data-tm-action="demo-modal" data-kind="basic">Basic</button>
+        <button class="btn tm-btn tm-btn--outline tm-btn--sm" type="button" data-tm-action="demo-modal" data-kind="confirm">Confirmation</button>
+        <button class="btn tm-btn tm-btn--outline tm-btn--sm" type="button" data-tm-action="demo-modal" data-kind="form">Form</button>
+        <button class="btn tm-btn tm-btn--outline tm-btn--sm" type="button" data-tm-action="demo-modal" data-kind="detail">Detail</button>
+        <button class="btn tm-btn tm-btn--danger tm-btn--sm" type="button" data-tm-action="demo-modal" data-kind="delete">Delete</button>
+      </div></div></div>
+    <div class="col-lg-5"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Offcanvas, Tooltip, Popover</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn tm-btn tm-btn--secondary tm-btn--sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#demoDrawer" aria-controls="demoDrawer">Offcanvas</button>
+        <button class="btn tm-btn tm-btn--outline tm-btn--sm" type="button" data-bs-toggle="tooltip" data-bs-title="Tooltip ala Tactile!">Tooltip</button>
+        <button class="btn tm-btn tm-btn--outline tm-btn--sm" type="button" data-bs-toggle="popover" data-bs-title="Popover" data-bs-content="Konten tambahan yang muncul saat diklik." data-bs-placement="top">Popover</button>
+      </div></div></div>
+  </div>
+  <div class="offcanvas offcanvas-end tm-drawer" tabindex="-1" id="demoDrawer" aria-labelledby="demoDrawerTitle">
+    <div class="offcanvas-header"><h2 class="offcanvas-title" id="demoDrawerTitle">Offcanvas</h2><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button></div>
+    <div class="offcanvas-body"><p>Panel samping untuk filter, detail cepat, atau navigasi mobile. Fokus dikunci di dalam panel dan Esc menutupnya.</p><button type="button" class="btn tm-btn tm-btn--primary" data-bs-dismiss="offcanvas">Selesai</button></div>
+  </div>
+</div>
+
+<!-- ================= DATA ================= -->
+<div class="tab-pane fade" id="cp-data" role="tabpanel" aria-labelledby="ct-data" tabindex="0">
+  <div class="row g-3">
+    <div class="col-lg-7"><div class="tm-card tm-card--flush"><div class="tm-table-wrap"><table class="table tm-table tm-table--cards" style="min-width:0"><caption class="visually-hidden">Contoh tabel responsif</caption><thead><tr><th scope="col">ID</th><th scope="col">Pelanggan</th><th scope="col">Jumlah</th><th scope="col">Status</th></tr></thead><tbody data-demo-table></tbody></table></div></div></div>
+    <div class="col-lg-5"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Badge, progress, avatar</h2>
+      <div class="d-flex flex-wrap gap-2 mb-3"><span class="tm-badge tm-badge--success"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Selesai</span><span class="tm-badge tm-badge--info"><i class="bi bi-truck" aria-hidden="true"></i>Dikirim</span><span class="tm-badge tm-badge--warning"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Diproses</span><span class="tm-badge tm-badge--danger"><i class="bi bi-x-circle-fill" aria-hidden="true"></i>Batal</span><span class="tm-badge tm-badge--pink">Baru</span></div>
+      <div class="tm-progress progress mb-2" role="progressbar" aria-label="Progres 72 persen" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:72%"></div></div>
+      <div class="tm-progress tm-progress--mint progress mb-3" role="progressbar" aria-label="Progres 45 persen" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:45%"></div></div>
+      <div class="d-flex align-items-center gap-3"><span class="tm-avatar tm-avatar--coral" aria-hidden="true">AB</span><span class="tm-avatar-group" aria-label="Empat anggota tim"><span class="tm-avatar tm-avatar--butter">DM</span><span class="tm-avatar tm-avatar--mint">CL</span><span class="tm-avatar tm-avatar--sky">BS</span><span class="tm-avatar tm-avatar--pink">+4</span></span></div></div></div>
+    <div class="col-lg-4"><div class="tm-card"><h3 class="tm-card__title mb-3">Timeline</h3><ol class="tm-timeline"><li><span class="tm-timeline__dot tm-timeline__dot--mint"><i class="bi bi-check-lg" aria-hidden="true"></i></span><div class="tm-timeline__body"><p class="tm-timeline__title">Dibayar</p><p class="tm-timeline__time mb-0">09.12</p></div></li><li><span class="tm-timeline__dot"><i class="bi bi-box-seam-fill" aria-hidden="true"></i></span><div class="tm-timeline__body"><p class="tm-timeline__title">Dikemas</p><p class="tm-timeline__time mb-0">10.40</p></div></li><li><span class="tm-timeline__dot tm-timeline__dot--off"><i class="bi bi-truck" aria-hidden="true"></i></span><div class="tm-timeline__body"><p class="tm-timeline__title">Dikirim</p><p class="tm-timeline__time mb-0">Menunggu</p></div></li></ol></div></div>
+    <div class="col-lg-4"><h3 class="tm-card__title mb-3">List group</h3><div class="list-group tm-listgroup"><a href="#/components" class="list-group-item list-group-item-action active" aria-current="true">Item aktif</a><a href="#/components" class="list-group-item list-group-item-action">Item biasa</a><a href="#/components" class="list-group-item list-group-item-action d-flex justify-content-between">Dengan badge <span class="tm-badge tm-badge--pink">3</span></a></div></div>
+    <div class="col-lg-4"><h3 class="tm-card__title mb-3">Accordion</h3><div class="accordion tm-accordion" id="demoAcc"><div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#da1" aria-expanded="true" aria-controls="da1">Apa itu Tactile?</button></h4><div id="da1" class="accordion-collapse collapse show" data-bs-parent="#demoAcc"><div class="accordion-body">Gaya desain yang bermain dengan tekstur, warna, dan bentuk.</div></div></div><div class="accordion-item"><h4 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#da2" aria-expanded="false" aria-controls="da2">Bisa ganti warna?</button></h4><div id="da2" class="accordion-collapse collapse" data-bs-parent="#demoAcc"><div class="accordion-body">Ya, ubah <code>--color-primary</code> atau pakai Pengaturan.</div></div></div></div></div>
+    <div class="col-12"><div class="row g-3">
+      <div class="col-6 col-md-3 col-xl"><div class="tm-swatch-chip" style="background:#F0645B">Coral</div></div><div class="col-6 col-md-3 col-xl"><div class="tm-swatch-chip" style="background:#182B4D;color:#fff">Navy</div></div><div class="col-6 col-md-3 col-xl"><div class="tm-swatch-chip" style="background:#F5D76E">Butter</div></div><div class="col-6 col-md-3 col-xl"><div class="tm-swatch-chip" style="background:#F4B5C5">Pink</div></div><div class="col-6 col-md-3 col-xl"><div class="tm-swatch-chip" style="background:#A9D8BD">Mint</div></div><div class="col-6 col-md-3 col-xl"><div class="tm-swatch-chip" style="background:#A9CDE0">Sky</div></div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ================= DEKORATIF ================= -->
+<div class="tab-pane fade" id="cp-deco" role="tabpanel" aria-labelledby="ct-deco" tabindex="0">
+  <div class="row g-3">
+    <div class="col-12"><div class="tm-announce tm-announce--pink" data-announce><span class="tm-sticker">Promo</span><p class="tm-announce__text"><strong>Colorful Announcement Banner.</strong> Gunakan untuk pengumuman penting atau kampanye.</p><button type="button" class="btn tm-btn tm-btn--secondary tm-btn--sm">Lihat</button><button type="button" class="btn-close" data-tm-action="dismiss-announce" aria-label="Tutup pengumuman"></button></div></div>
+    <div class="col-12"><div class="tm-marquee" role="region" aria-label="Contoh marquee"><div class="tm-marquee__track"><span>Marquee text</span><span>Tactile maximalism</span><span>Playful &amp; bold</span><span>Marquee text</span><span>Tactile maximalism</span><span>Playful &amp; bold</span></div></div>
+      <button type="button" class="btn tm-btn tm-btn--outline tm-btn--sm mt-3" data-marquee-toggle aria-pressed="false"><i class="bi bi-pause-fill" aria-hidden="true"></i><span>Jeda marquee</span></button></div>
+    <div class="col-lg-4"><div class="tm-showcase-block text-center"><h2 class="tm-showcase-title">Sticker &amp; Starburst</h2><div class="d-flex justify-content-center gap-4 align-items-center flex-wrap"><span class="tm-sticker">Hot!</span><span class="tm-sticker tm-sticker--coral">Sale</span><span class="tm-sticker tm-sticker--round tm-sticker--sky">Baru</span><span class="tm-starburst"><span>-40%</span></span></div></div></div>
+    <div class="col-lg-4"><div class="tm-showcase-block text-center"><h2 class="tm-showcase-title">Doodle</h2><img src="assets/illustrations/doodles.svg" alt="Doodle bintang, lingkaran, dan garis bergelombang" width="240" height="80" loading="lazy"></div></div>
+    <div class="col-lg-4"><div class="tm-showcase-block text-center"><h2 class="tm-showcase-title">Empty state illustration</h2><img src="assets/illustrations/empty.svg" alt="Kotak kosong yang tersenyum" width="140" height="112" loading="lazy"></div></div>
+    <div class="col-12"><div class="tm-showcase-block"><h2 class="tm-showcase-title">Tipografi</h2><p class="tm-display mb-2">Display Archivo</p><h2 class="tm-h-lg">Heading Space Grotesk</h2><p class="mb-1">Body DM Sans — nyaman dibaca untuk paragraf panjang.</p><p class="tm-num mb-0" style="font-size:2rem">Rp 698.000.000</p></div></div>
+  </div>
+</div>
+
+</div>

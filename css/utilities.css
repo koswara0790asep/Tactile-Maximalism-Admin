@@ -1,0 +1,28 @@
+/* ==========================================================================
+   UTILITIES — kelas bantu kecil (tambahan di atas utilitas Bootstrap)
+   ========================================================================== */
+
+.tm-bg-coral { background: var(--tm-coral) !important; color: var(--tm-ink); }
+.tm-bg-butter { background: var(--tm-butter) !important; color: var(--tm-ink); }
+.tm-bg-pink { background: var(--tm-pink) !important; color: var(--tm-ink); }
+.tm-bg-mint { background: var(--tm-mint) !important; color: var(--tm-ink); }
+.tm-bg-sky { background: var(--tm-sky) !important; color: var(--tm-ink); }
+.tm-bg-navy { background: var(--tm-navy) !important; color: #F4EFE4; }
+
+.tm-rotate-l { transform: rotate(-3deg); }
+.tm-rotate-r { transform: rotate(3deg); }
+.tm-nowrap { white-space: nowrap; }
+.tm-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-clickable { cursor: pointer; }
+.tm-w-fit { width: fit-content; }
+.tm-gap-sm { gap: var(--spacing-sm); }
+.tm-gap-md { gap: var(--spacing-md); }
+.tm-mt-lg { margin-top: var(--spacing-lg); }
+.tm-mb-lg { margin-bottom: var(--spacing-lg); }
+.tm-text-up { color: #1E7A47; }
+.tm-text-down { color: var(--color-danger); }
+.tm-divider-dashed { border: 0; border-top: 2px dashed var(--color-line-soft); margin: var(--spacing-md) 0; opacity: 1; }
+.tm-hidden { display: none !important; }
+[hidden] { display: none !important; }
+
+.tm-table .tm-cell-id, .tm-list .tm-num { white-space: nowrap; }

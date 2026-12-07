@@ -1,0 +1,56 @@
+/* ==========================================================================
+   DARK MODE — mengganti token semantik saja; komponen tidak perlu diubah.
+   Kartu pastel tetap pastel dengan teks gelap agar identitas warna terjaga.
+   ========================================================================== */
+
+[data-theme="dark"],
+[data-bs-theme="dark"] {
+  --color-background: #0F1626;
+  --color-surface: #18223A;
+  --color-surface-2: #212E4D;
+  --color-text: #F4EFE4;
+  --color-muted: #AEB3C2;
+  --color-line: rgba(244, 239, 228, .34);
+  --color-line-soft: rgba(244, 239, 228, .14);
+  --color-shadow: rgba(0, 0, 0, .42);
+  --color-shadow-strong: #05080F;
+  --color-focus: var(--tm-butter);
+  --color-sidebar: #0B1120;
+  --color-btn-secondary: var(--tm-sky);
+  --color-btn-secondary-text: var(--tm-ink);
+  --color-danger: #FF8F87;
+
+  --chart-2: var(--tm-sky);
+  --chart-grid: rgba(244, 239, 228, .1);
+
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, .3);
+  --shadow-layered: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 6px 18px rgba(0, 0, 0, .3), 5px 5px 0 var(--color-shadow);
+
+  --bs-body-bg: var(--color-background);
+  --bs-body-color: var(--color-text);
+  --bs-border-color: var(--color-line-soft);
+  --bs-secondary-color: var(--color-muted);
+  --bs-emphasis-color: var(--color-text);
+}
+
+[data-theme="dark"] body::before { opacity: .1; mix-blend-mode: screen; }
+[data-theme="dark"] .tm-topbar { background: color-mix(in srgb, var(--color-background) 86%, transparent); }
+[data-theme="dark"] .tm-card--plain,
+[data-theme="dark"] .tm-card { border-color: var(--color-line); }
+[data-theme="dark"] .tm-sidebar-shell { border-right-color: var(--color-line-soft); }
+[data-theme="dark"] .tm-skeleton { background: linear-gradient(90deg, #1F2B49 25%, #2A3961 50%, #1F2B49 75%); background-size: 200% 100%; }
+[data-theme="dark"] .tm-input-group .form-control,
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select { background-color: var(--color-surface-2); }
+[data-theme="dark"] .tm-marquee { background: var(--tm-butter); color: var(--tm-ink); }
+[data-theme="dark"] .modal-content,
+[data-theme="dark"] .dropdown-menu,
+[data-theme="dark"] .popover,
+[data-theme="dark"] .offcanvas { background-color: var(--color-surface); color: var(--color-text); }
+[data-theme="dark"] .tm-cal__day:hover { background: var(--color-surface-2); }
+[data-theme="dark"] .tm-badge--neutral { background: #2A3961; color: var(--color-text); }
+[data-theme="dark"] .tm-sticker { box-shadow: 3px 3px 0 #05080F; }
+[data-theme="dark"] .btn.tm-btn--outline { color: var(--color-text); border-color: var(--color-line); box-shadow: 3px 3px 0 var(--color-shadow); }
+[data-theme="dark"] .btn.tm-btn { border-color: var(--tm-ink); }
+[data-theme="dark"] .btn.tm-btn--outline,
+[data-theme="dark"] .btn.tm-btn--ghost { border-color: var(--color-line); }

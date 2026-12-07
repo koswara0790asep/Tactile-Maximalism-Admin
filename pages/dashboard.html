@@ -1,0 +1,111 @@
+<!-- Dashboard Overview -->
+<section class="tm-welcome mb-4" aria-labelledby="welcomeTitle">
+  <div>
+    <span class="tm-welcome__eyebrow"><i class="bi bi-calendar2-heart-fill" aria-hidden="true"></i><span data-today>Hari ini</span></span>
+    <h1 class="tm-welcome__title" id="welcomeTitle"><span data-greeting>Halo</span>,<br><span data-user-first>Admin</span>!</h1>
+    <p class="tm-welcome__text">Toko Anda tumbuh <strong>24,4%</strong> dibanding tahun lalu. Ada pesanan yang menunggu dikemas dan beberapa produk yang perlu di-restock hari ini.</p>
+    <div class="tm-welcome__actions">
+      <button type="button" class="btn tm-btn tm-btn--secondary tm-btn--lg" data-tm-action="new-order"><i class="bi bi-bag-plus-fill" aria-hidden="true"></i>Buat pesanan</button>
+      <button type="button" class="btn tm-btn tm-btn--butter tm-btn--lg" data-tm-action="go-reports"><i class="bi bi-file-earmark-bar-graph-fill" aria-hidden="true"></i>Lihat laporan</button>
+    </div>
+  </div>
+  <div class="tm-welcome__art" aria-hidden="true">
+    <img src="assets/illustrations/welcome.svg" alt="" width="320" height="240">
+    <span class="tm-starburst"><span>Top<br>87%</span></span>
+    <span class="tm-sticker tm-sticker--mint">Target Desember</span>
+  </div>
+</section>
+
+<div class="tm-marquee mb-4" role="region" aria-label="Pengumuman toko">
+  <div class="tm-marquee__track" aria-hidden="false">
+    <span>Flash sale 12.12 — diskon sampai 40%</span><span>Gratis ongkir min. belanja Rp 150.000</span><span>Pre-order koleksi Natal dibuka</span><span>Zine Vol. 4 rilis tanggal 8</span>
+    <span>Flash sale 12.12 — diskon sampai 40%</span><span>Gratis ongkir min. belanja Rp 150.000</span><span>Pre-order koleksi Natal dibuka</span><span>Zine Vol. 4 rilis tanggal 8</span>
+  </div>
+</div>
+
+<div class="row g-3 mb-3" data-stats="dashboard" aria-label="Ringkasan statistik"></div>
+
+<div class="row g-3 mb-3">
+  <div class="col-xl-8">
+    <section class="tm-card" aria-labelledby="revTitle">
+      <div class="tm-card__head">
+        <div><h2 class="tm-card__title" id="revTitle">Revenue Overview</h2><p class="tm-card__sub">Pendapatan (juta rupiah) — <span data-revenue-caption>2026 vs 2025</span></p></div>
+        <div class="tm-seg" role="group" aria-label="Periode grafik pendapatan" data-revenue-seg>
+          <button type="button" data-value="weekly" aria-pressed="false">Weekly</button>
+          <button type="button" data-value="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" data-value="yearly" aria-pressed="false">Yearly</button>
+        </div>
+      </div>
+      <div class="tm-chart"><canvas id="chartRevenue"></canvas></div>
+    </section>
+  </div>
+  <div class="col-xl-4">
+    <section class="tm-card" aria-labelledby="distTitle">
+      <div class="tm-card__head"><div><h2 class="tm-card__title" id="distTitle">Order Distribution</h2><p class="tm-card__sub">Pesanan berdasarkan status</p></div></div>
+      <div class="tm-chart"><canvas id="chartStatus"></canvas></div>
+    </section>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-xl-5">
+    <section class="tm-card" aria-labelledby="salesTitle">
+      <div class="tm-card__head"><div><h2 class="tm-card__title" id="salesTitle">Sales Performance</h2><p class="tm-card__sub">Unit terjual per kuartal, 2025 vs 2026</p></div></div>
+      <div class="tm-chart tm-chart--sm"><canvas id="chartSales"></canvas></div>
+    </section>
+  </div>
+  <div class="col-md-6 col-xl-3">
+    <section class="tm-card tm-card--butter" aria-labelledby="tgtTitle">
+      <div class="tm-card__head mb-2"><div><h2 class="tm-card__title" id="tgtTitle">Revenue Target</h2><p class="tm-card__sub">Target tahunan 2026</p></div></div>
+      <div class="tm-target" data-target></div>
+    </section>
+  </div>
+  <div class="col-md-6 col-xl-4">
+    <section class="tm-card" aria-labelledby="qaTitle">
+      <div class="tm-card__head"><div><h2 class="tm-card__title" id="qaTitle">Quick Actions</h2><p class="tm-card__sub">Pintasan tugas harian</p></div></div>
+      <div class="tm-quick">
+        <button type="button" class="tm-quick__btn tm-quick__btn--butter" data-tm-action="new-order"><i class="bi bi-bag-plus-fill" aria-hidden="true"></i>Pesanan baru</button>
+        <button type="button" class="tm-quick__btn tm-quick__btn--pink" data-tm-action="add-product"><i class="bi bi-box-seam-fill" aria-hidden="true"></i>Tambah produk</button>
+        <button type="button" class="tm-quick__btn tm-quick__btn--mint" data-tm-action="add-customer"><i class="bi bi-person-plus-fill" aria-hidden="true"></i>Pelanggan baru</button>
+        <button type="button" class="tm-quick__btn tm-quick__btn--sky" data-tm-action="new-message"><i class="bi bi-chat-heart-fill" aria-hidden="true"></i>Kirim pesan</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="tm-card tm-card--flush mb-3" aria-labelledby="ordersTitle">
+  <div class="tm-card__head p-3 pb-0 mb-0">
+    <div><h2 class="tm-card__title" id="ordersTitle">Recent Orders</h2><p class="tm-card__sub">Klik kanan baris untuk menu cepat, atau gunakan tombol aksi.</p></div>
+    <a class="btn tm-btn tm-btn--outline tm-btn--sm" href="#/orders">Semua pesanan<i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </div>
+  <div data-table="recent-orders" class="mt-3"></div>
+</section>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6 col-xl-4">
+    <section class="tm-card" aria-labelledby="actTitle"><div class="tm-card__head"><h2 class="tm-card__title" id="actTitle">Recent Activities</h2></div><ol class="tm-timeline" data-timeline></ol></section>
+  </div>
+  <div class="col-lg-6 col-xl-4">
+    <section class="tm-card" aria-labelledby="topTitle"><div class="tm-card__head"><h2 class="tm-card__title" id="topTitle">Top Selling Products</h2><a class="tm-small" href="#/products">Lihat semua</a></div><ul class="tm-list" data-top-products></ul></section>
+  </div>
+  <div class="col-xl-4">
+    <section class="tm-card tm-card--pink" aria-labelledby="lowTitle">
+      <div class="tm-card__head"><div><h2 class="tm-card__title" id="lowTitle">Low Stock Alert</h2><p class="tm-card__sub">Segera restock agar tidak kehabisan</p></div><span class="tm-sticker tm-sticker--round" aria-hidden="true">Awas!</span></div>
+      <div class="tm-lowstock" data-low-stock></div>
+      <a class="btn tm-btn tm-btn--secondary tm-btn--sm mt-3" href="#/inventory"><i class="bi bi-boxes" aria-hidden="true"></i>Kelola inventori</a>
+    </section>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6 col-xl-4">
+    <section class="tm-card" aria-labelledby="custTitle"><div class="tm-card__head"><h2 class="tm-card__title" id="custTitle">Recent Customers</h2><a class="tm-small" href="#/customers">Lihat semua</a></div><ul class="tm-list" data-recent-customers></ul></section>
+  </div>
+  <div class="col-lg-6 col-xl-4">
+    <section class="tm-card" aria-labelledby="calTitle"><div class="tm-card__head"><h2 class="tm-card__title" id="calTitle">Calendar</h2></div><div data-calendar class="tm-cal"></div></section>
+  </div>
+  <div class="col-xl-4">
+    <section class="tm-card" aria-labelledby="nsTitle"><div class="tm-card__head"><div><h2 class="tm-card__title" id="nsTitle">Notification Summary</h2><p class="tm-card__sub">Ringkasan per kategori</p></div></div><div class="tm-notif-summary" data-notif-summary></div>
+      <div class="tm-card__foot"><button type="button" class="btn tm-btn tm-btn--outline tm-btn--sm" data-bs-toggle="offcanvas" data-bs-target="#notifPanel"><i class="bi bi-bell-fill" aria-hidden="true"></i>Buka notifikasi</button></div></section>
+  </div>
+</div>

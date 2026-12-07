@@ -1,0 +1,119 @@
+/* ==========================================================================
+   DESIGN TOKENS — Tactile Maximalism
+   Semua warna, tipografi, spasi, radius, shadow, dan durasi didefinisikan di sini.
+   Ubah warna utama cukup dengan mengganti --color-primary.
+   ========================================================================== */
+
+:root {
+  /* ---- Palet dasar (tidak berubah antar tema) ---- */
+  --tm-coral: #F0645B;
+  --tm-navy: #182B4D;
+  --tm-cream: #F7F3EB;
+  --tm-paper: #FFFEFA;
+  --tm-butter: #F5D76E;
+  --tm-pink: #F4B5C5;
+  --tm-mint: #A9D8BD;
+  --tm-sky: #A9CDE0;
+  --tm-ink: #242321;
+  --tm-gray: #8B8984;
+
+  /* ---- Token semantik (berubah pada dark mode) ---- */
+  --color-primary: var(--tm-coral);
+  --color-on-primary: var(--tm-ink);
+  --color-secondary: var(--tm-navy);
+  --color-background: var(--tm-cream);
+  --color-surface: var(--tm-paper);
+  --color-surface-2: #EFE8D9;
+  --color-text: var(--tm-ink);
+  --color-muted: #66645F;              /* varian Muted Gray yang lolos kontras AA untuk teks */
+  --color-line: var(--tm-ink);
+  --color-line-soft: rgba(36, 35, 33, .16);
+  --color-shadow: rgba(36, 35, 33, .12);
+  --color-shadow-strong: var(--tm-ink);
+  --color-focus: var(--tm-navy);
+  --color-sidebar: var(--tm-navy);
+  --color-sidebar-text: #F4EFE4;
+  --color-btn-secondary: var(--tm-navy);
+  --color-btn-secondary-text: #FFFEFA;
+  --color-danger: #C73E36;
+  --color-on-pastel: var(--tm-ink);    /* teks pada kartu pastel selalu gelap */
+
+  /* ---- Warna chart ---- */
+  --chart-1: var(--color-primary);
+  --chart-2: var(--tm-navy);
+  --chart-3: var(--tm-butter);
+  --chart-4: var(--tm-mint);
+  --chart-5: var(--tm-sky);
+  --chart-6: var(--tm-pink);
+  --chart-grid: rgba(36, 35, 33, .1);
+
+  /* ---- Tipografi ---- */
+  --font-display: "Archivo Black", "Space Grotesk", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-numeric: "Space Grotesk", system-ui, sans-serif;
+
+  --fs-xs: .75rem;
+  --fs-sm: .875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: clamp(1.5rem, 1.2rem + 1.2vw, 1.875rem);
+  --fs-3xl: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  --fs-display: clamp(2.1rem, 1.3rem + 4vw, 3.75rem);
+
+  /* ---- Spasi ---- */
+  --spacing-xxs: 2px;
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --radius-blob: 62% 38% 55% 45% / 48% 58% 42% 52%;
+
+  /* ---- Shadow ---- */
+  --shadow-soft: 0 4px 16px rgba(36, 35, 33, .06);
+  --shadow-hard: 5px 5px 0 var(--color-shadow);
+  --shadow-hard-lg: 8px 8px 0 var(--color-shadow);
+  --shadow-ink: 4px 4px 0 var(--color-shadow-strong);
+  --shadow-layered: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 6px 18px rgba(36, 35, 33, .07), 5px 5px 0 var(--color-shadow);
+
+  /* ---- Border ---- */
+  --border-strong: 2px solid var(--color-line);
+  --border-soft: 1px solid var(--color-line-soft);
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-slow: 380ms;
+
+  /* ---- Layout ---- */
+  --sidebar-w: 268px;
+  --sidebar-w-collapsed: 88px;
+  --topbar-h: 76px;
+
+  /* ---- Z-index ---- */
+  --z-topbar: 1020;
+  --z-dropdown: 1030;
+  --z-context: 2000;
+
+  /* ---- Pemetaan ke variabel Bootstrap agar komponen bawaan ikut tema ---- */
+  --bs-body-bg: var(--color-background);
+  --bs-body-color: var(--color-text);
+  --bs-body-font-family: var(--font-body);
+  --bs-border-color: var(--color-line-soft);
+  --bs-secondary-color: var(--color-muted);
+  --bs-emphasis-color: var(--color-text);
+  --bs-link-color: var(--color-text);
+  --bs-link-hover-color: var(--color-text);
+}

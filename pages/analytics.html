@@ -1,0 +1,50 @@
+<header class="tm-page-head">
+  <div>
+    <p class="tm-eyebrow">Beranda</p>
+    <h1 class="tm-page-title">Analytics</h1>
+    <p class="tm-page-desc">Pantau tren pendapatan, perilaku pelanggan, dan performa kategori. Ubah rentang waktu untuk memperbarui grafik.</p>
+  </div>
+  <div class="tm-page-actions">
+    <div class="tm-seg" role="group" aria-label="Rentang waktu" data-range-seg>
+      <button type="button" data-value="3" aria-pressed="false">3 bln</button>
+      <button type="button" data-value="6" aria-pressed="false">6 bln</button>
+      <button type="button" data-value="12" aria-pressed="true">12 bln</button>
+    </div>
+    <button type="button" class="btn tm-btn tm-btn--primary" data-tm-action="go-reports"><i class="bi bi-download" aria-hidden="true"></i>Ekspor laporan</button>
+  </div>
+</header>
+
+<div class="row g-3 mb-3" data-stats="analytics"></div>
+
+<div class="row g-3 mb-3">
+  <div class="col-xl-8">
+    <section class="tm-card" aria-labelledby="aRev">
+      <div class="tm-card__head"><div><h2 class="tm-card__title" id="aRev">Revenue Overview</h2><p class="tm-card__sub">Pendapatan bulanan (juta rupiah) — <span data-range-label>12 bulan terakhir</span></p></div></div>
+      <div class="tm-chart tm-chart--lg"><canvas id="chartRevenue"></canvas></div>
+    </section>
+  </div>
+  <div class="col-xl-4">
+    <section class="tm-card" aria-labelledby="aDist"><div class="tm-card__head"><div><h2 class="tm-card__title" id="aDist">Order Distribution</h2><p class="tm-card__sub">Status pesanan saat ini</p></div></div><div class="tm-chart tm-chart--lg"><canvas id="chartStatus"></canvas></div></section>
+  </div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-lg-6">
+    <section class="tm-card" aria-labelledby="aSales"><div class="tm-card__head"><div><h2 class="tm-card__title" id="aSales">Sales Performance</h2><p class="tm-card__sub">Unit terjual per kuartal, dibanding tahun lalu</p></div></div><div class="tm-chart"><canvas id="chartSales"></canvas></div></section>
+  </div>
+  <div class="col-lg-6">
+    <section class="tm-card" aria-labelledby="aAcq"><div class="tm-card__head"><div><h2 class="tm-card__title" id="aAcq">Customer Acquisition</h2><p class="tm-card__sub">Pelanggan baru vs pelanggan kembali</p></div></div><div class="tm-chart"><canvas id="chartAcq"></canvas></div></section>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <section class="tm-card" aria-labelledby="aCat"><div class="tm-card__head"><div><h2 class="tm-card__title" id="aCat">Product Categories</h2><p class="tm-card__sub">Pendapatan per kategori (juta rupiah)</p></div></div><div class="tm-chart"><canvas id="chartCat"></canvas></div></section>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <section class="tm-card tm-card--sky" aria-labelledby="aTr"><div class="tm-card__head"><h2 class="tm-card__title" id="aTr">Sumber Trafik</h2></div><ul class="tm-list" data-traffic></ul></section>
+  </div>
+  <div class="col-md-6 col-lg-3">
+    <section class="tm-card tm-card--butter" aria-labelledby="aRg"><div class="tm-card__head"><h2 class="tm-card__title" id="aRg">Wilayah Teratas</h2></div><div class="d-grid gap-3" data-regions></div></section>
+  </div>
+</div>

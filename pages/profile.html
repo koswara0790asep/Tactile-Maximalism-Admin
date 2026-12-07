@@ -1,0 +1,37 @@
+<header class="tm-page-head">
+  <div>
+    <p class="tm-eyebrow">Akun</p>
+    <h1 class="tm-page-title">Profil</h1>
+    <p class="tm-page-desc">Perbarui informasi pribadi dan foto profil Anda.</p>
+  </div>
+</header>
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <section class="tm-card tm-profile" aria-label="Kartu profil">
+      <div class="tm-profile__cover" role="presentation"></div>
+      <div data-avatar-big class="tm-avatar tm-avatar--xl tm-avatar--butter"><span data-user-initials>DM</span></div>
+      <h2 class="tm-h-md mb-0" data-user-name>Nama</h2>
+      <p class="tm-muted mb-1" data-user-role>Peran</p>
+      <p class="tm-small mb-2" data-user-email></p>
+      <p class="tm-small tm-muted" data-user-bio></p>
+      <div class="tm-profile__stats"><div><strong>312</strong><span>Pesanan</span></div><div><strong>48</strong><span>Produk</span></div><div><strong>4,9</strong><span>Rating</span></div></div>
+      <label for="avatarFile" class="btn tm-btn tm-btn--outline tm-btn--sm mt-3 w-100"><i class="bi bi-camera-fill" aria-hidden="true"></i>Ganti foto</label>
+      <input id="avatarFile" type="file" accept="image/*" class="visually-hidden">
+    </section>
+  </div>
+  <div class="col-lg-8">
+    <section class="tm-card mb-3" aria-labelledby="profEdit">
+      <h2 class="tm-card__title mb-3" id="profEdit">Edit profil</h2>
+      <form id="profileForm" data-tm-form="profile" novalidate class="row g-3">
+        <div class="col-md-6"><label class="form-label" for="pfName">Nama lengkap</label><input id="pfName" name="name" class="form-control" required minlength="3" maxlength="50"><div class="invalid-feedback">Nama minimal 3 karakter.</div></div>
+        <div class="col-md-6"><label class="form-label" for="pfEmail">Email</label><input id="pfEmail" name="email" type="email" class="form-control" required><div class="invalid-feedback">Masukkan email valid.</div></div>
+        <div class="col-md-6"><label class="form-label" for="pfPhone">Telepon</label><input id="pfPhone" name="phone" type="tel" class="form-control" required pattern="[0-9+\- ]{8,16}"><div class="invalid-feedback">Nomor telepon 8–16 digit.</div></div>
+        <div class="col-md-6"><label class="form-label" for="pfCity">Kota</label><input id="pfCity" name="city" class="form-control" required></div>
+        <div class="col-12"><label class="form-label" for="pfBio">Bio</label><textarea id="pfBio" name="bio" class="form-control" rows="3" maxlength="200"></textarea></div>
+        <div class="col-12"><button type="submit" class="btn tm-btn tm-btn--primary"><i class="bi bi-check2" aria-hidden="true"></i>Simpan profil</button></div>
+      </form>
+    </section>
+    <section class="tm-card" aria-labelledby="profAct"><h2 class="tm-card__title mb-3" id="profAct">Aktivitas terakhir</h2><ol class="tm-timeline" data-profile-activity></ol></section>
+  </div>
+</div>

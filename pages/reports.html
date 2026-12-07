@@ -1,0 +1,55 @@
+<header class="tm-page-head">
+  <div>
+    <p class="tm-eyebrow">Keuangan</p>
+    <h1 class="tm-page-title">Laporan</h1>
+    <p class="tm-page-desc">Buat laporan dari data toko dalam format CSV atau JSON, lalu unduh kapan saja.</p>
+  </div>
+</header>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <section class="tm-card tm-card--butter" aria-labelledby="repGen">
+      <div class="tm-card__head"><div><h2 class="tm-card__title" id="repGen">Buat laporan baru</h2><p class="tm-card__sub">Pilih jenis, periode, dan format.</p></div></div>
+      <form data-report-form novalidate>
+        <div class="mb-3"><label class="form-label" for="repType">Jenis laporan</label>
+          <select id="repType" name="type" class="form-select" required>
+            <option value="sales">Penjualan (pesanan)</option><option value="inventory">Persediaan (stok)</option><option value="customers">Pelanggan</option><option value="transactions">Keuangan (transaksi)</option>
+          </select></div>
+        <div class="row g-3 mb-3">
+          <div class="col-6"><label class="form-label" for="repFrom">Dari</label><input id="repFrom" name="from" type="date" class="form-control" required><div class="invalid-feedback">Wajib diisi.</div></div>
+          <div class="col-6"><label class="form-label" for="repTo">Sampai</label><input id="repTo" name="to" type="date" class="form-control" required><div class="invalid-feedback">Wajib diisi.</div></div>
+        </div>
+        <fieldset class="mb-3"><legend class="form-label">Format berkas</legend>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="format" id="fmtCsv" value="csv" checked><label class="form-check-label" for="fmtCsv">CSV (Excel)</label></div>
+          <div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="format" id="fmtJson" value="json"><label class="form-check-label" for="fmtJson">JSON</label></div>
+        </fieldset>
+        <button type="submit" class="btn tm-btn tm-btn--secondary w-100"><i class="bi bi-file-earmark-arrow-down-fill" aria-hidden="true"></i>Buat &amp; unduh laporan</button>
+      </form>
+    </section>
+
+    <section class="tm-card mt-3" aria-labelledby="repSched">
+      <div class="tm-card__head"><div><h2 class="tm-card__title" id="repSched">Laporan terjadwal</h2><p class="tm-card__sub">Preferensi tersimpan di browser (demo).</p></div></div>
+      <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" role="switch" id="schedWeekly" data-schedule="weekly"><label class="form-check-label" for="schedWeekly">Ringkasan mingguan (Senin 08.00)</label></div>
+      <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="schedMonthly" data-schedule="monthly"><label class="form-check-label" for="schedMonthly">Laporan bulanan (tanggal 1)</label></div>
+    </section>
+  </div>
+
+  <div class="col-lg-7">
+    <section class="tm-card mb-3" aria-labelledby="repHist">
+      <div class="tm-card__head"><div><h2 class="tm-card__title" id="repHist">Riwayat laporan</h2><p class="tm-card__sub">Klik ikon unduh untuk membuat ulang berkas.</p></div></div>
+      <div data-report-history aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="repDefs">
+      <h2 class="tm-card__title mb-3" id="repDefs">Isi tiap laporan</h2>
+      <div class="accordion tm-accordion" id="repAcc">
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#acc1" aria-expanded="true" aria-controls="acc1">Laporan Penjualan</button></h3>
+          <div id="acc1" class="accordion-collapse collapse show" data-bs-parent="#repAcc"><div class="accordion-body">Order ID, tanggal, pelanggan, produk, jumlah, nilai, dan status. Difilter berdasarkan tanggal pesanan.</div></div></div>
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc2" aria-expanded="false" aria-controls="acc2">Laporan Persediaan</button></h3>
+          <div id="acc2" class="accordion-collapse collapse" data-bs-parent="#repAcc"><div class="accordion-body">SKU, nama, kategori, stok saat ini, batas minimum, dan harga. Rentang tanggal tidak berlaku karena berupa snapshot.</div></div></div>
+        <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc3" aria-expanded="false" aria-controls="acc3">Laporan Pelanggan &amp; Keuangan</button></h3>
+          <div id="acc3" class="accordion-collapse collapse" data-bs-parent="#repAcc"><div class="accordion-body">Pelanggan difilter berdasarkan tanggal bergabung; keuangan memuat pemasukan, pengeluaran, dan refund beserta statusnya.</div></div></div>
+      </div>
+    </section>
+  </div>
+</div>

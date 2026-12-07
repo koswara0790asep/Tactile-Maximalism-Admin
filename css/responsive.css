@@ -1,0 +1,75 @@
+/* ==========================================================================
+   RESPONSIVE — mobile first. Basis: <576, ≥576, ≥768, ≥992, ≥1200, ≥1440
+   Bukan sekadar mengecilkan: komposisi layout benar-benar berubah.
+   ========================================================================== */
+
+/* Mobile (default) */
+.tm-topbar .tm-search { order: 5; flex: 1 0 100%; max-width: none; margin: 0; }
+.tm-topbar { flex-wrap: wrap; }
+.tm-topbar__end { gap: .4rem; }
+.tm-topbar .tm-hide-sm { display: none !important; }
+.tm-breadcrumb li:not([aria-current="page"]) { display: none; }
+.tm-breadcrumb li + li::before { content: none; }
+.tm-page-actions { width: 100%; }
+.tm-page-actions .btn { flex: 1 1 auto; }
+.tm-welcome__actions .btn { flex: 1 1 auto; }
+
+/* Tabel jadi kartu pada layar sangat kecil */
+@media (max-width: 575.98px) {
+  .tm-table--cards { min-width: 0; }
+  .tm-table--cards thead { display: none; }
+  .tm-table--cards tbody tr { display: block; margin: .75rem; padding: .5rem; border: 2px solid var(--color-line); border-radius: var(--radius-md); box-shadow: 3px 3px 0 var(--color-shadow); background: var(--color-surface); }
+  .tm-table--cards tbody td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .45rem .5rem; border-bottom: 1px dashed var(--color-line-soft); text-align: right; }
+  .tm-table--cards tbody td:last-child { border-bottom: 0; }
+  .tm-table--cards tbody td::before { content: attr(data-label); font-family: var(--font-heading); font-weight: 700; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--color-muted); text-align: left; flex: 0 0 auto; }
+  .tm-table--cards .tm-cell-person { justify-content: flex-end; text-align: left; }
+  .tm-table-wrap { overflow-x: visible; }
+  .tm-region { grid-template-columns: 90px 1fr auto; }
+  .tm-bubble { max-width: 90%; }
+}
+
+@media (min-width: 576px) {
+  .tm-content { padding-inline: var(--spacing-lg); }
+  .tm-topbar { padding-inline: var(--spacing-lg); }
+  .tm-topbar .tm-hide-sm { display: inline-flex !important; }
+  .tm-page-actions { width: auto; }
+  .tm-page-actions .btn { flex: 0 0 auto; }
+  .tm-kpi-strip { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .tm-topbar .tm-search { order: 0; flex: 1 1 280px; max-width: 420px; margin-inline: auto; }
+  .tm-breadcrumb li:not([aria-current="page"]) { display: flex; }
+  .tm-breadcrumb li + li::before { content: "/"; }
+  .tm-topbar { flex-wrap: nowrap; }
+}
+
+@media (min-width: 992px) {
+  .tm-inbox { grid-template-columns: 340px 1fr; }
+  .tm-inbox__list { border-right: 2px solid var(--color-line); }
+  .tm-content { padding-top: var(--spacing-lg); }
+}
+
+@media (max-width: 991.98px) {
+  .tm-inbox[data-view="thread"] .tm-inbox__list { display: none; }
+  .tm-inbox[data-view="list"] .tm-thread { display: none; }
+  .tm-inbox { min-height: 0; }
+}
+
+@media (min-width: 1440px) {
+  .tm-content { padding-inline: var(--spacing-xl); }
+  .tm-chart { height: 320px; }
+}
+
+/* Layar sangat sempit (320px) */
+@media (max-width: 359.98px) {
+  .tm-iconbtn { width: 40px; height: 40px; }
+  .tm-topbar__end { gap: .3rem; }
+  .tm-page-title { font-size: 1.7rem; }
+  .tm-stat__value { font-size: 1.5rem; }
+}
+
+@media print {
+  .tm-sidebar-shell, .tm-topbar, .tm-footer, .toast-container, body::before { display: none !important; }
+  .tm-card, .tm-stat { box-shadow: none; }
+}

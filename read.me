@@ -1,0 +1,265 @@
+# Tactile Admin — Panduan Penggunaan
+
+## 1. Project Overview
+
+Tactile Admin adalah template admin dashboard bergaya **Tactile Maximalism** (playful, bold, expressive, dan fungsional). Dibangun dengan HTML5, CSS3 native, JavaScript Vanilla ES6+, dan Bootstrap 5.3 — tanpa framework JavaScript, jQuery, maupun Tailwind. Data bersifat dummy (di `js/data.js`) sehingga dapat langsung dijalankan sebagai demo.
+
+Detail keputusan desain ada di [`desain.md`](desain.md).
+
+## 2. Features
+
+- 12 halaman: Dashboard, Analytics, Orders, Products, Customers, Inventory, Transactions, Reports, Messages, Settings, Profile, UI Components.
+- SPA ringan berbasis hash (`#/orders`), tanpa reload halaman.
+- 5 jenis chart (line, bar, doughnut, area, horizontal bar) dengan filter periode yang memperbarui data.
+- Tabel interaktif: pencarian, filter status, rentang tanggal, sorting, pagination, dropdown aksi, menu konteks, modal detail.
+- CRUD demo: pesanan, produk (dengan unggah foto + pratinjau), pelanggan; restock/penyesuaian stok.
+- Ekspor CSV (pesanan, transaksi) dan generator laporan CSV/JSON.
+- Inbox pesan dengan balasan dan pesan baru.
+- Tema terang/gelap, pilihan warna utama, opsi kurangi animasi.
+- Sidebar dapat diciutkan (tooltip saat ringkas) dan menjadi offcanvas di mobile.
+- Pencarian global (halaman, pesanan, produk, pelanggan) + pintasan keyboard.
+- Validasi form, toggle password, meter kekuatan sandi, toast, skeleton, empty state.
+- Aksesibilitas: skip link, fokus terlihat, ARIA, navigasi keyboard, `prefers-reduced-motion`.
+
+## 3. Technology Stack
+
+| Lapisan | Teknologi |
+|---|---|
+| Markup | HTML5 semantik |
+| Styling | CSS3 native + CSS Custom Properties, Bootstrap 5.3.3 (grid, utilitas, komponen dasar) |
+| Skrip | JavaScript Vanilla ES6+ (tanpa bundler) |
+| Ikon | Bootstrap Icons 1.11.3 |
+| Grafik | Chart.js 4.4.3 |
+| Font | Google Fonts: Archivo Black, Space Grotesk, DM Sans |
+
+## 4. Project Structure
+
+```
+tactile-admin/
+├── index.html              # Shell: sidebar, topbar, container #view, panel notifikasi
+├── desain.md               # Dokumentasi desain
+├── read.me                 # Dokumentasi penggunaan (berkas ini)
+├── assets/
+│   ├── images/grain.svg            # Tekstur kertas
+│   ├── icons/favicon.svg
+│   └── illustrations/              # welcome, empty, starburst, doodles (SVG)
+├── css/
+│   ├── main.css            # Titik masuk (@import)
+│   ├── variables.css       # Design tokens
+│   ├── base.css            # Reset + tipografi
+│   ├── layout.css          # Layout, sidebar, navbar, page header
+│   ├── components.css      # Tombol, kartu, form, tabel, modal, toast, dll.
+│   ├── dashboard.css       # Banner, chart, widget khusus halaman
+│   ├── utilities.css       # Kelas bantu
+│   ├── responsive.css      # Breakpoint mobile-first
+│   └── dark.css            # Override token mode gelap
+├── js/
+│   ├── utils.js            # Format, DOM helper, storage, CSV
+│   ├── data.js             # Dummy data
+│   ├── ui.js               # Builder HTML: badge, avatar, stat card, context menu
+│   ├── notifications.js    # Toast + panel notifikasi
+│   ├── theme.js            # Tema & warna utama
+│   ├── forms.js            # Validasi, preview file, toggle password
+│   ├── modals.js           # Modal dinamis, konfirmasi, detail & form pesanan
+│   ├── tables.js           # Mesin DataTable
+│   ├── charts.js           # Konfigurasi Chart.js + registry
+│   ├── dashboard.js        # Dashboard, Analytics, widget, kalender
+│   ├── pages-commerce.js   # Orders, Products, Customers, Inventory, Transactions
+│   ├── pages-general.js    # Reports, Messages, Settings, Profile, Components
+│   ├── navigation.js       # Router hash
+│   └── app.js              # Bootstrap aplikasi
+└── pages/                  # Fragmen HTML tiap halaman
+```
+
+## 5. Installation Guide
+
+Tidak ada proses build dan tidak ada `npm install` untuk menjalankan proyek. Cukup salin folder `tactile-admin/`. Dibutuhkan koneksi internet untuk memuat CDN (lihat bagian 7).
+
+## 6. How to Run Locally
+
+Halaman dimuat dengan `fetch()`, sehingga **harus** dijalankan lewat server lokal (membuka `index.html` langsung via `file://` tidak akan bekerja). Pilih salah satu:
+
+```bash
+# Node.js
+npx serve .
+
+# Python 3
+python3 -m http.server 8080
+
+# VS Code: ekstensi "Live Server" → klik kanan index.html → Open with Live Server
+```
+
+Lalu buka `http://localhost:8080` (atau port yang ditampilkan).
+
+## 7. CDN Dependencies
+
+| Pustaka | URL |
+|---|---|
+| Bootstrap CSS | `https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css` |
+| Bootstrap JS (bundle + Popper) | `https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js` |
+| Bootstrap Icons | `https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css` |
+| Chart.js | `https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.js` |
+| Google Fonts | Archivo Black, DM Sans, Space Grotesk |
+
+Untuk penggunaan offline, unduh pustaka di atas ke `assets/vendor/` dan ubah tautan di `index.html`.
+
+## 8. Component Usage
+
+Komponen custom berprefiks `tm-` dan dipadukan dengan kelas Bootstrap.
+
+```html
+<!-- Tombol -->
+<button class="btn tm-btn tm-btn--primary" type="button">Simpan</button>
+<button class="btn tm-btn tm-btn--outline tm-btn--sm" type="button">Batal</button>
+
+<!-- Kartu berwarna -->
+<div class="tm-card tm-card--mint">
+  <h3 class="tm-card__title">Judul</h3>
+  <p class="mb-0">Isi kartu.</p>
+</div>
+
+<!-- Badge status -->
+<span class="tm-badge tm-badge--success"><i class="bi bi-check-circle-fill" aria-hidden="true"></i>Selesai</span>
+```
+
+Lihat halaman **UI Components** (`#/components`) untuk seluruh komponen dalam kondisi hidup.
+
+**Aksi deklaratif.** Elemen dengan `data-tm-action="nama"` memanggil `TM.actions['nama']`:
+
+```html
+<button class="btn tm-btn tm-btn--primary" data-tm-action="new-order">Pesanan baru</button>
+```
+```js
+TM.actions['halo'] = (el) => TM.notify.toast('Halo!', { type: 'success' });
+```
+
+**Modal & konfirmasi:**
+
+```js
+TM.modals.create({ title: 'Judul', body: '<p>Isi</p>', footer: [{ label: 'Tutup', cls: 'tm-btn--primary' }] });
+const ya = await TM.modals.confirm({ title: 'Yakin?', message: 'Lanjutkan?' });
+const hapus = await TM.modals.confirmDelete('Produk “X”');
+```
+
+**Toast:** `TM.notify.toast('Pesan', { type: 'success' | 'info' | 'warning' | 'danger' })`.
+
+**Tabel data:**
+
+```js
+TM.tables.create({
+  mount: document.querySelector('#tabel'),
+  data: () => TM.data.orders,
+  pageSize: 8,
+  search: ['id', 'customer'],
+  filter: { key: 'status', allLabel: 'Semua', options: [{ value: 'pending', label: 'Menunggu' }] },
+  columns: [{ key: 'id', label: 'ID', sortable: true, render: (r) => TM.utils.esc(r.id) }],
+  actions: () => [{ id: 'view', label: 'Lihat', icon: 'bi-eye' }],
+  onAction: (id, row) => {},
+});
+```
+
+> Fungsi `render` mengembalikan string HTML — **selalu** lewatkan teks pengguna melalui `TM.utils.esc()`.
+
+## 9. JavaScript Module Explanation
+
+| Modul | Tanggung jawab |
+|---|---|
+| `utils.js` | Escape HTML, format tanggal/uang, storage aman, unduh berkas, CSV, sparkline |
+| `data.js` | Data dummy deterministik (PRNG ber-seed) |
+| `ui.js` | Pembangun HTML reusable dan menu konteks |
+| `notifications.js` | Toast, panel notifikasi, indikator badge |
+| `theme.js` | Tema terang/gelap dan warna utama |
+| `forms.js` | Validasi Bootstrap + aturan `data-match`, toggle password, preview file |
+| `modals.js` | Pabrik modal, konfirmasi, detail & form pesanan, daftar pintasan |
+| `tables.js` | Mesin tabel generik |
+| `charts.js` | Konfigurasi chart + registry (hancurkan & bangun ulang) |
+| `dashboard.js` | Controller Dashboard & Analytics, kalender, widget |
+| `pages-*.js` | Controller halaman lain |
+| `navigation.js` | Router hash, pemuatan fragmen, siklus init/destroy halaman |
+| `app.js` | Inisialisasi, sidebar, pencarian global, pintasan |
+
+Semua modul berada pada namespace `TM` (tidak ada variabel global lain). Controller halaman didaftarkan sebagai `TM.pages.<nama> = { init(root, ctx), destroy() }`.
+
+## 10. Chart Configuration
+
+Konfigurasi ada di `js/charts.js` pada objek `configs`: `revenue(range)`, `sales()`, `orderStatus()`, `acquisition(months)`, `categories()`.
+
+```js
+// Memasang chart
+TM.charts.mount('revenue', canvasEl, () => TM.charts.configs.revenue('monthly'), 'Deskripsi untuk pembaca layar');
+
+// Memperbarui data di tempat (tanpa membuat instans baru)
+state.range = 'weekly';
+TM.charts.refresh('revenue');
+```
+
+- Fungsi `build` harus mengembalikan konfigurasi **baru** setiap dipanggil (dipakai ulang saat tema berganti).
+- Semua instans dicatat dan dihancurkan saat berpindah halaman (`TM.charts.destroyAll()`), sehingga tidak ada kebocoran memori.
+- Warna chart diambil dari variabel CSS `--chart-1` … `--chart-6`.
+- Data demo ada di `TM.data.chartData`.
+
+## 11. Theme Customization
+
+Ubah warna utama (satu baris) di `css/variables.css`:
+
+```css
+:root {
+  --color-primary: #6FB3D9; /* ganti koral dengan biru langit */
+}
+```
+
+Atau lewat UI: **Pengaturan → Tampilan → Warna utama** (tersimpan di `localStorage`).
+
+Token lain yang umum diubah:
+
+```css
+:root {
+  --color-background: #F7F3EB;
+  --radius-lg: 20px;
+  --shadow-hard: 5px 5px 0 rgba(36, 35, 33, .12);
+  --font-heading: "Space Grotesk", sans-serif;
+}
+```
+
+Mode gelap diatur di `css/dark.css` — cukup menimpa token semantik pada `[data-theme="dark"]`. Teks pada tombol primer memakai `--color-on-primary` (Ink); bila warna utama sangat gelap, ubah token ini menjadi putih.
+
+## 12. Responsive Behavior
+
+| Lebar | Perilaku utama |
+|---|---|
+| < 576px | Sidebar menjadi offcanvas; tabel menjadi kartu; tombol penuh lebar |
+| 576–991px | Grid 2 kolom; sidebar offcanvas |
+| ≥ 992px | Sidebar tetap tampil dan dapat diciutkan |
+| ≥ 1440px | Padding dan tinggi chart diperbesar |
+
+Chart memakai `maintainAspectRatio: false` di dalam wadah `.tm-chart` agar tidak meluap.
+
+## 13. Development Guidelines
+
+- Gunakan prefix `tm-` untuk kelas baru; jangan menimpa kelas Bootstrap secara global.
+- Gunakan variabel CSS — jangan menulis warna heksadesimal langsung di komponen.
+- Tambah halaman baru: (1) buat `pages/nama.html`, (2) tambahkan entri di `routes` pada `js/navigation.js`, (3) tambahkan tautan di sidebar `index.html`, (4) opsional daftarkan `TM.pages.nama = { init, destroy }`.
+- Gunakan `textContent` atau `TM.utils.esc()` untuk data tidak tepercaya; hindari `eval()`.
+- Daftarkan listener global hanya sekali (di `app.js`) dan lepaskan listener `document` pada `destroy()` halaman.
+- Animasi hanya `transform` dan `opacity`.
+
+## 14. Troubleshooting
+
+| Gejala | Penyebab & solusi |
+|---|---|
+| Halaman menampilkan "Halaman gagal dimuat" | Dibuka via `file://`. Jalankan lewat server lokal (bagian 6). |
+| Chart kosong / "Chart tidak dapat dimuat" | CDN Chart.js tidak terjangkau. Periksa koneksi atau gunakan salinan lokal. |
+| Ikon tidak muncul | CDN Bootstrap Icons terblokir. |
+| Font tidak sesuai | Google Fonts gagal dimuat; sistem memakai font cadangan. |
+| Tema/warna tidak berubah | Hapus `localStorage` (Pengaturan → Reset preferensi). |
+| Dropdown di tabel terpotong | Pastikan tombol memiliki `data-bs-config='{"popperConfig":{"strategy":"fixed"}}'`. |
+
+## 15. Future Development
+
+- Backend nyata (REST/GraphQL) menggantikan `data.js`.
+- Autentikasi, peran pengguna, dan izin.
+- Penyimpanan data persisten dan sinkronisasi multi-pengguna.
+- Internasionalisasi (i18n) dan pilihan bahasa.
+- Drag-and-drop untuk papan pesanan (kanban).
+- Uji otomatis (Playwright) dan pipeline CI.
+- Mode PWA/offline dengan vendor lokal.

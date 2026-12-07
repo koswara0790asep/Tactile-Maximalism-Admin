@@ -1,0 +1,22 @@
+<header class="tm-page-head">
+  <div>
+    <p class="tm-eyebrow">Komunikasi</p>
+    <h1 class="tm-page-title">Pesan</h1>
+    <p class="tm-page-desc">Balas pertanyaan pelanggan dengan cepat. Pesan yang belum dibaca ditandai titik koral.</p>
+  </div>
+  <div class="tm-page-actions">
+    <button type="button" class="btn tm-btn tm-btn--primary" data-tm-action="new-message"><i class="bi bi-pencil-square" aria-hidden="true"></i>Pesan baru</button>
+  </div>
+</header>
+
+<section class="tm-card tm-card--flush" aria-label="Kotak masuk">
+  <div class="tm-inbox" data-inbox data-view="list">
+    <div class="tm-inbox__list">
+      <div class="p-3 border-bottom border-2" style="border-color:var(--color-line)!important">
+        <div class="tm-input-icon"><i class="bi bi-search tm-input-icon__lead" aria-hidden="true"></i><label class="visually-hidden" for="msgSearch">Cari pesan</label><input id="msgSearch" class="form-control" type="search" placeholder="Cari pesan…" data-msg-search autocomplete="off"></div>
+      </div>
+      <div data-thread-list></div>
+    </div>
+    <div class="tm-thread" data-thread-view aria-live="polite"></div>
+  </div>
+</section>

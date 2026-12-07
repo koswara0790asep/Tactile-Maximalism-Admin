@@ -1,0 +1,15 @@
+<header class="tm-page-head">
+  <div>
+    <p class="tm-eyebrow">Keuangan</p>
+    <h1 class="tm-page-title">Transaksi</h1>
+    <p class="tm-page-desc">Riwayat pemasukan, pengeluaran, dan refund. Filter berdasarkan tipe atau rentang tanggal.</p>
+  </div>
+  <div class="tm-page-actions">
+    <button type="button" class="btn tm-btn tm-btn--outline" data-tm-action="export-transactions"><i class="bi bi-filetype-csv" aria-hidden="true"></i>Ekspor CSV</button>
+    <button type="button" class="btn tm-btn tm-btn--primary" data-tm-action="go-reports"><i class="bi bi-file-earmark-bar-graph-fill" aria-hidden="true"></i>Buat laporan</button>
+  </div>
+</header>
+
+<div class="row g-3 mb-3" data-stats="transactions"></div>
+
+<section class="tm-card tm-card--flush" aria-label="Tabel transaksi"><div data-table="transactions"></div></section>

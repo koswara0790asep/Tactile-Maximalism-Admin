@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="t"><title id="t">Karakter doodle yang melambaikan tangan</title>
+<g stroke="#242321" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="214" cy="112" r="84" fill="#F5D76E"/>
+<path d="M92 236c-6-52 14-96 62-100 52-4 82 40 74 100z" fill="#F4B5C5"/>
+<rect x="124" y="70" width="96" height="86" rx="40" fill="#FFFEFA" transform="rotate(-6 172 113)"/>
+<circle cx="150" cy="108" r="6" fill="#242321"/><circle cx="190" cy="104" r="6" fill="#242321"/>
+<path d="M152 128c10 14 28 12 38-2" fill="none"/>
+<circle cx="140" cy="124" r="7" fill="#F0645B" stroke="none" opacity=".8"/><circle cx="204" cy="119" r="7" fill="#F0645B" stroke="none" opacity=".8"/>
+<path d="M226 168c22-10 40-30 44-58" fill="none" stroke-width="10"/>
+<path d="M226 168c22-10 40-30 44-58" fill="none" stroke="#F4B5C5" stroke-width="4"/>
+<circle cx="272" cy="104" r="12" fill="#FFFEFA"/>
+<path d="M138 66c4-22 28-34 52-26" fill="none"/>
+<path d="M36 70l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z" fill="#A9D8BD"/>
+<path d="M18 190c14-14 26 14 40 0s26 14 40 0" fill="none" stroke="#182B4D"/>
+</g></svg>

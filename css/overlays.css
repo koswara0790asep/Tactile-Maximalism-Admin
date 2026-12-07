@@ -1,0 +1,38 @@
+/* ==========================================================================
+   OVERLAYS — modal, offcanvas, backdrop
+   ========================================================================== */
+.modal {
+  --bs-modal-bg: var(--color-surface); --bs-modal-color: var(--color-text); --bs-modal-border-color: var(--color-ink); --bs-modal-border-width: 2px;
+  --bs-modal-border-radius: var(--radius-lg); --bs-modal-inner-border-radius: calc(var(--radius-lg) - 2px);
+  --bs-modal-header-border-width: 0; --bs-modal-footer-border-width: 0; --bs-modal-padding: 1.25rem;
+}
+.modal-content { box-shadow: 8px 8px 0 var(--color-ink); overflow: hidden; }
+.modal.fade .modal-dialog { transform: translateY(30px) scale(.94) rotate(-1deg); transition: transform .4s var(--ease-bounce); }
+.modal.show .modal-dialog { transform: none; }
+.modal-backdrop { --bs-backdrop-bg: #182B4D; --bs-backdrop-opacity: .55; }
+.modal-header { align-items: flex-start; gap: 12px; padding-bottom: .5rem; }
+.modal-header--yellow { background: var(--color-yellow); color: var(--color-ink); --color-text: var(--color-ink); border-bottom: var(--border-w) solid var(--color-ink); --bs-modal-header-border-width: 2px; }
+.modal-header--pink { background: var(--color-pink); color: var(--color-ink); --color-text: var(--color-ink); border-bottom: var(--border-w) solid var(--color-ink); }
+.modal-header--mint { background: var(--color-mint); color: var(--color-ink); --color-text: var(--color-ink); border-bottom: var(--border-w) solid var(--color-ink); }
+.modal-header--sky { background: var(--color-sky); color: var(--color-ink); --color-text: var(--color-ink); border-bottom: var(--border-w) solid var(--color-ink); }
+.modal-header--coral { background: var(--color-primary); color: var(--color-ink); --color-text: var(--color-ink); border-bottom: var(--border-w) solid var(--color-ink); }
+.modal-title { font-size: 1.25rem; margin: 0; display: flex; align-items: center; gap: 10px; }
+.modal-footer { gap: 10px; padding-top: 0; }
+.tm-modal__close { flex: none; width: 36px; height: 36px; display: grid; place-items: center; background: var(--color-surface); color: var(--color-ink); border: 2px solid var(--color-ink); border-radius: 12px; transition: transform var(--dur-fast); }
+.tm-modal__close:hover { background: var(--color-yellow); transform: rotate(8deg); }
+.tm-modal__hero { width: 72px; height: 72px; margin: 0 auto 14px; display: grid; place-items: center; font-size: 2rem; color: var(--color-ink); border: 2px solid var(--color-ink); border-radius: var(--radius-blob); box-shadow: 3px 3px 0 var(--color-ink); }
+.tm-kv { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0; }
+.tm-kv dt { font: 700 .72rem var(--font-heading); letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-muted); align-self: center; }
+.tm-kv dd { margin: 0; font-weight: 600; word-break: break-word; }
+
+.offcanvas { --bs-offcanvas-bg: var(--color-surface); --bs-offcanvas-color: var(--color-text); --bs-offcanvas-border-color: var(--color-ink); --bs-offcanvas-border-width: 2px; }
+.btn-close { filter: none; }
+[data-theme="dark"] .btn-close { filter: invert(1); }
+
+/* Stepper (order progress) */
+.tm-steps { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.tm-steps li { flex: 1; text-align: center; font: 700 .7rem var(--font-heading); text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-muted); }
+.tm-steps li::before { content: ""; display: block; height: 12px; margin-bottom: 6px; border: 2px solid var(--color-ink); border-radius: var(--radius-pill); background: var(--color-surface-2); }
+.tm-steps li.is-done { color: var(--color-text); }
+.tm-steps li.is-done::before { background: var(--color-mint); }
+.tm-steps li.is-bad::before { background: #F6958F; }

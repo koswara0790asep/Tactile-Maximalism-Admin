@@ -1,0 +1,20 @@
+<header class="tm-page-head">
+  <div>
+    <p class="tm-eyebrow">Toko</p>
+    <h1 class="tm-page-title">Inventori</h1>
+    <p class="tm-page-desc">Pantau level stok, restock cepat, dan sesuaikan jumlah persediaan.</p>
+  </div>
+  <div class="tm-page-actions">
+    <button type="button" class="btn tm-btn tm-btn--outline" data-tm-action="add-product"><i class="bi bi-plus-lg" aria-hidden="true"></i>Produk baru</button>
+  </div>
+</header>
+
+<div class="tm-alert alert tm-alert--warning mb-3" role="alert" data-stock-alert hidden>
+  <i class="bi bi-exclamation-triangle-fill tm-alert__icon" aria-hidden="true"></i>
+  <div class="flex-grow-1"><strong>Perhatian stok!</strong> <span data-stock-alert-text></span></div>
+  <button type="button" class="btn tm-btn tm-btn--secondary tm-btn--sm" data-restock-all><i class="bi bi-box-arrow-in-down" aria-hidden="true"></i>Restock semua</button>
+</div>
+
+<div class="row g-3 mb-3" data-stats="inventory"></div>
+
+<section class="tm-card tm-card--flush" aria-label="Tabel inventori"><div data-table="inventory"></div></section>

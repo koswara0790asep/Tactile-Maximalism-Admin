@@ -1,0 +1,79 @@
+/* ==========================================================================
+   FORMS — input, select, textarea, check, radio, switch, upload, validasi
+   Menimpa tampilan Bootstrap form-control secara terarah (class tm-input / tm-select).
+   ========================================================================== */
+.tm-label { display: block; margin-bottom: 6px; font: 700 .82rem var(--font-heading); letter-spacing: .02em; color: var(--color-text); }
+.tm-label .req { color: var(--color-danger-text); margin-left: 2px; }
+.tm-help { margin-top: 4px; font-size: var(--fs-xs); color: var(--color-text-muted); }
+
+.tm-input, .tm-select, .tm-textarea {
+  display: block; width: 100%; min-height: 46px; padding: 10px 14px;
+  background-color: var(--color-surface); color: var(--color-text);
+  border: var(--border-w) solid var(--color-border); border-radius: var(--radius-md);
+  font: 500 .95rem var(--font-body); box-shadow: 2px 2px 0 rgba(36, 35, 33, .1);
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease), background-color var(--dur);
+}
+.tm-input::placeholder, .tm-textarea::placeholder { color: var(--color-text-muted); opacity: .8; }
+.tm-input:focus, .tm-select:focus, .tm-textarea:focus {
+  outline: none; background-color: var(--color-surface); color: var(--color-text);
+  box-shadow: 4px 4px 0 var(--color-primary); transform: translate(-1px, -1px);
+}
+.tm-input:disabled, .tm-select:disabled, .tm-textarea:disabled { opacity: .55; cursor: not-allowed; background: var(--color-surface-2); }
+.tm-input--sm, .tm-select--sm { min-height: 38px; padding: 6px 12px; font-size: .88rem; border-radius: var(--radius-sm); }
+.tm-textarea { min-height: 96px; resize: vertical; }
+.tm-select { appearance: none; padding-right: 40px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23242321' viewBox='0 0 16 16'%3E%3Cpath d='M1.6 5.2a.8.8 0 0 1 1.1 0L8 10.5l5.3-5.3a.8.8 0 1 1 1.1 1.1l-5.9 5.9a.8.8 0 0 1-1.1 0L1.6 6.3a.8.8 0 0 1 0-1.1z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 14px;
+}
+input[type="date"].tm-input { font-family: var(--font-body); }
+
+.tm-inputicon { position: relative; }
+.tm-inputicon > i:first-child { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--color-text-muted); pointer-events: none; z-index: 2; }
+.tm-inputicon .tm-input { padding-left: 42px; }
+.tm-inputicon .tm-pwtoggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); z-index: 2; }
+.tm-inputicon.has-toggle .tm-input { padding-right: 52px; }
+
+/* Check / radio / switch */
+.tm-check { display: flex; align-items: center; gap: 10px; margin: 0; cursor: pointer; font-weight: 600; font-size: .92rem; }
+.tm-check input { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; background: var(--color-surface); border: var(--border-w) solid var(--color-border); border-radius: 8px; display: grid; place-content: center; cursor: pointer; transition: background var(--dur-fast), box-shadow var(--dur-fast); box-shadow: 2px 2px 0 rgba(36, 35, 33, .15); }
+.tm-check input[type="radio"] { border-radius: 50%; }
+.tm-check input::before { content: ""; width: 12px; height: 12px; transform: scale(0); transition: transform var(--dur-fast) var(--ease-bounce); background: var(--color-ink); clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%); }
+.tm-check input[type="radio"]::before { clip-path: circle(50%); width: 10px; height: 10px; }
+.tm-check input:checked { background: var(--color-primary); }
+.tm-check input:checked::before { transform: scale(1); }
+.tm-check input:disabled { opacity: .5; cursor: not-allowed; }
+.tm-switch input { appearance: none; flex: none; position: relative; width: 52px; height: 30px; margin: 0; border-radius: var(--radius-pill); background: var(--color-surface-2); border: var(--border-w) solid var(--color-border); cursor: pointer; transition: background var(--dur); }
+.tm-switch input::before { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--color-ink); transition: transform var(--dur) var(--ease-bounce), background var(--dur); }
+.tm-switch input:checked { background: var(--color-mint); }
+.tm-switch input:checked::before { transform: translateX(22px); }
+.tm-check input:focus-visible, .tm-switch input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; box-shadow: 0 0 0 6px var(--color-yellow); }
+
+/* Upload */
+.tm-dropzone { display: grid; justify-items: center; gap: 6px; padding: 22px 16px; text-align: center; cursor: pointer; background: var(--color-surface-2); border: 2px dashed var(--color-border); border-radius: var(--radius-lg); transition: background var(--dur), transform var(--dur) var(--ease); }
+.tm-dropzone:hover, .tm-dropzone.is-over, .tm-dropzone:focus-within { background: var(--color-yellow); color: var(--color-ink); transform: rotate(-.5deg); }
+.tm-dropzone i { font-size: 1.8rem; } .tm-dropzone small { color: var(--color-text-muted); } .tm-dropzone:hover small, .tm-dropzone.is-over small { color: #45433F; }
+.tm-dropzone input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.tm-previews { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.tm-previews figure { position: relative; margin: 0; width: 84px; }
+.tm-previews img { width: 84px; height: 84px; object-fit: cover; border-radius: 14px; border: 2px solid var(--color-ink); }
+.tm-previews figcaption { font-size: .7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--color-text-muted); }
+
+/* Validasi */
+.tm-field .invalid-feedback { display: none; margin-top: 6px; font-size: var(--fs-xs); font-weight: 700; color: var(--color-danger-text); }
+.tm-field .invalid-feedback::before { content: "⚠ "; }
+.tm-field.is-invalid .invalid-feedback { display: block; }
+.tm-field.is-invalid .tm-input, .tm-field.is-invalid .tm-select, .tm-field.is-invalid .tm-textarea { border-color: var(--color-danger-text); background-image-color: #fff; box-shadow: 3px 3px 0 rgba(179, 48, 42, .35); }
+.tm-field.is-valid .tm-input, .tm-field.is-valid .tm-select, .tm-field.is-valid .tm-textarea { box-shadow: 3px 3px 0 rgba(30, 107, 73, .35); }
+
+/* Pilihan kartu (theme / accent) */
+.tm-choice { position: relative; display: block; cursor: pointer; }
+.tm-choice input { position: absolute; opacity: 0; inset: 0; }
+.tm-choice__box { display: grid; gap: 8px; padding: 14px; background: var(--color-surface); border: var(--border-w) solid var(--color-border); border-radius: var(--radius-lg); font-weight: 700; transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+.tm-choice input:checked + .tm-choice__box { background: var(--color-yellow); color: var(--color-ink); box-shadow: var(--shadow-hard-ink); transform: translate(-2px, -2px); }
+.tm-choice input:focus-visible + .tm-choice__box { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.tm-swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+.tm-swatch { position: relative; width: 44px; height: 44px; }
+.tm-swatch input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.tm-swatch span { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2px solid var(--color-ink); background: var(--c); transition: transform var(--dur) var(--ease-bounce); }
+.tm-swatch input:checked + span { transform: scale(1.12); box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 5px var(--color-ink); }
+.tm-swatch input:focus-visible + span { outline: 3px solid var(--color-focus); outline-offset: 4px; }
